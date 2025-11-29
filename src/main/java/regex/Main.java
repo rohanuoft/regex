@@ -38,9 +38,14 @@ public class Main {
      * @return whether the string satisfies the password requirements
      */
     public static boolean checkForPassword(String str, int minLength) {
-        final boolean propertyOne = Pattern.matches("REPLACE WITH CORRECT REGEX", str);
-        // as needed, modify this code.
-        return propertyOne;
+        // Handle null and empty string first
+        if (str == null || str.length() < minLength) {
+            return false;
+        }
+
+        // At least one lowercase, one uppercase, one digit, and min length
+        String regex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{" + minLength + ",}$";
+        return str.matches(regex);
     }
 
     // Method 2 for checking if a string conforms to a regex: using Matcher.find
@@ -55,9 +60,16 @@ public class Main {
      * @return a list containing the email addresses in the string.
      */
     public static List<String> extractEmails(String str) {
-        final Pattern pattern = Pattern.compile("REPLACE WITH CORRECT REGEX");
-        final Matcher matcher = pattern.matcher(str);
         final List<String> result = new ArrayList<>();
+
+        // Guard clause: if str is null, return empty list
+        if (str == null) {
+            return result;
+        }
+
+        final Pattern pattern = Pattern.compile("\\b[^@\\s]+@(mail\\.)?utoronto\\.ca\\b");
+        final Matcher matcher = pattern.matcher(str);
+
         while (matcher.find()) {
             result.add(matcher.group());
         }
@@ -76,6 +88,11 @@ public class Main {
      * @return whether str contains the same capital letter twice.
      */
     public static boolean checkForDoubles(String str) {
-        return str.matches("replace with correct regex");
+        // If null or no uppercase letters at all, can't have duplicates
+        if (str == null) {
+            return false;
+        }
+
+        return str.matches(".*([A-Z]).*\\1.*");
     }
 }
